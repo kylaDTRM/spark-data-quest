@@ -90,9 +90,31 @@ pre.out{background:var(--bg);border:1px solid var(--line);border-radius:10px;pad
 .mlink{margin:12px 0 0}#bk{margin-top:14px}.linkbtn{background:none;border:0;padding:0;color:var(--sky);font:700 15px "Nunito Sans",sans-serif;text-decoration:underline;cursor:pointer;min-height:32px}
 
 #record{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}#record .rec{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:6px 14px;margin:12px 0 16px}#record dt{font-weight:700;font-size:14px;color:var(--mute)}#record dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}@media(max-width:600px){#record .rec{grid-template-columns:minmax(0,1fr)}#record dd{margin-bottom:8px}}
+
+/* Desktop: tasks on the left, game on the right */
+@media (min-width:1100px){
+ body{overflow:hidden}
+ .shell{display:grid;grid-template-columns:minmax(380px,40%) minmax(0,1fr);height:100vh}
+ .sidepane{order:1;height:100vh;overflow-y:auto;border-right:1px solid var(--line);background:var(--bg)}
+ .mainpane{order:2;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+ .mainpane>header{display:flex;flex-direction:column;flex:1;min-height:0;padding:18px 22px 12px}
+ .mainpane .wrap{max-width:none;width:100%}
+ .mainpane .top{padding-bottom:8px;gap:8px 20px}
+ .mainpane h1{font-size:32px}
+ .mainpane .lede{font-size:14px;margin-top:4px}
+ .mainpane .wrap:last-child{display:flex;flex-direction:column;flex:1;min-height:0}
+ .mainpane .stage{flex:1;height:auto;min-height:380px}
+ .mainpane .help{margin-top:6px;font-size:13px}
+ .sidepane .band{padding:18px 20px}
+ .sidepane .wrap{max-width:none}
+ .sidepane .wbband{border-top:0}
+ #list{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
+<div class="shell">
+<main class="mainpane">
 <header class="band"><div class="wrap top">
   <div><p class="brand">An Asili Research and Advisory learning game</p><h1 id="h1">Spark vs The Duplicator</h1>
   <p class="lede" id="lede">Stage 1 of 8: Excel, weeks 1 and 2. The Duplicator has flooded Zambezi District's reports with copied rows, broken names and numbers stored as text. Every tower guards a real exercise. Do it in Excel, bring back the answer, and its shield falls.</p></div>
@@ -114,7 +136,8 @@ pre.out{background:var(--bg);border:1px solid var(--line);border-radius:10px;pad
   </div>
   <p class="help">Keyboard: arrows or WASD to move, E to hack, Shift to dash, Space for the pulse. Answers on a planned study day (Fri, Sat, Mon, Wed) earn an on-schedule bonus.</p>
 </div></header>
-
+</main>
+<aside class="sidepane" aria-label="Tasks and workbook">
 <section class="band wbband" id="wb"><div class="wrap">
   <div class="wbhead"><h2>Workbook</h2><span class="note" id="wbstage"></span></div>
   <div class="wbtabs" role="tablist"><button type="button" role="tab" id="wbt-week" aria-selected="true">This stage</button><button type="button" role="tab" id="wbt-data" aria-selected="false">Data files</button><button type="button" role="tab" id="wbt-sql" aria-selected="false">SQL lab</button><button type="button" role="tab" id="wbt-py" aria-selected="false">Python lab</button></div>
@@ -153,6 +176,8 @@ pre.out{background:var(--bg);border:1px solid var(--line);border-radius:10px;pad
   <p>The practice facility, patient and District B files are synthetic and contain no real client information. Immunisation and TB figures come from the WHO Global Health Observatory.</p>
   <p class="note">&copy; 2026 Asili Research and Advisory Limited. Built by Dalitso Mvula.</p>
 </div></footer>
+</aside>
+</div>
 
 <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="box">
   <div class="tag" id="mtag"></div><h3 id="mt"></h3><p id="mq"></p>
