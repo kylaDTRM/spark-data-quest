@@ -1,0 +1,30 @@
+{
+  "name": "Spark Data Quest",
+  "short_name": "Spark Quest",
+  "description": "An Asili Research and Advisory learning game for healthcare analytics: Excel, SQL, Python, Power BI, Tableau, KoboToolbox and R.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3ede0",
+  "theme_color": "#22201b",
+  "lang": "en-GB",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
